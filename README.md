@@ -3,11 +3,14 @@
 Barcodes.gg runs a free public [MCP](https://modelcontextprotocol.io) server for sneakers and streetwear.
 An AI client sends a UPC, EAN or GTIN barcode or a style code, and the server returns the product.
 The server also checks the check digit of a barcode.
+With an optional API token, the same endpoint also returns resale prices, price history, size barcodes and customs estimates.
+The catalogue holds more than 3.18 million size-mapped barcodes for more than 1.94 million products, with US, UK and EU sizes.
 
 - Endpoint: `https://barcodes.gg/mcp`
 - Transport: Streamable HTTP, JSON answers, no session
-- Authentication: none, and you do not need an account
-- Tools: `lookup_barcode`, `lookup_style_code`, `validate_barcode` (all read-only)
+- Authentication: none for the 3 free tools. An optional Bearer token adds 5 more tools.
+- Free tools: `lookup_barcode`, `lookup_style_code`, `validate_barcode` (all read-only)
+- Token tools: `lookup_prices`, `lookup_price_history`, `lookup_size_barcodes`, `lookup_customs_tariffs`, `estimate_import_cost` (all read-only)
 - Registry name: `gg.barcodes/lookup` in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=gg.barcodes)
 - Page: https://barcodes.gg/mcp-server
 
@@ -69,7 +72,7 @@ Add `https://barcodes.gg/mcp` as a remote MCP server of type HTTP (Streamable HT
 
 ## Tools
 
-The examples below are real calls to the endpoint on 6 December 2026.
+The examples below are real anonymous calls to the endpoint on 20 December 2026.
 Each tool returns the result as JSON text and as `structuredContent`.
 
 ### lookup_barcode
@@ -95,7 +98,7 @@ Output:
   "size": "US 7.5 / UK 6.5 / EU 40.5",
   "page_url": "https://barcodes.gg/barcode/198731430934",
   "image_url": "https://barcodes.gg/barcode/198731430934/image",
-  "paid_data": "This server returns no prices. Resale prices (StockX and Alias, per size) are in the Barcodes.gg price API (https://barcodes.gg/sneaker-price-api), and the barcode of every size is in the barcode API (https://barcodes.gg/barcode-lookup-api)."
+  "paid_data": "This server returns no prices without a Bearer token. Send Authorization: Bearer YOUR_API_TOKEN to unlock resale prices, price history, all size barcodes, and customs estimates here, or use the REST APIs at https://barcodes.gg/sneaker-price-api and https://barcodes.gg/barcode-lookup-api."
 }
 ```
 
@@ -118,7 +121,7 @@ Output:
   "brand": "Nike",
   "size_barcodes": 19,
   "product_url": "https://barcodes.gg/product/nike-dunk-low-retro-white-black-panda-dd1391-100",
-  "paid_data": "This server returns no prices. Resale prices (StockX and Alias, per size) are in the Barcodes.gg price API (https://barcodes.gg/sneaker-price-api), and the barcode of every size is in the barcode API (https://barcodes.gg/barcode-lookup-api)."
+  "paid_data": "This server returns no prices without a Bearer token. Send Authorization: Bearer YOUR_API_TOKEN to unlock resale prices, price history, all size barcodes, and customs estimates here, or use the REST APIs at https://barcodes.gg/sneaker-price-api and https://barcodes.gg/barcode-lookup-api."
 }
 ```
 
@@ -162,15 +165,27 @@ curl -s https://barcodes.gg/mcp \
 
 Anonymous calls need no account and return only the three free tools above (`lookup_barcode`, `lookup_style_code`, `validate_barcode`).
 
-If you pass an API token in the `Authorization: Bearer YOUR_API_TOKEN` header, the same endpoint (`https://barcodes.gg/mcp`) unlocks five additional tools using your plan's abilities and call allowance:
+Send an API token in the header `Authorization: Bearer YOUR_API_TOKEN` to the same endpoint (`https://barcodes.gg/mcp`).
+The server then lists five more tools. They use the abilities and the call allowance of your plan.
 
-- `lookup_prices` — StockX and Alias resale prices per size plus `payout_estimate` (1 call on hit, 0 on miss; requires `prices` ability).
-- `lookup_price_history` — Daily min, median, and max resale asks over 1 to 365 days (1 call on hit, 0 on miss; requires `prices` ability).
-- `lookup_size_barcodes` — Every size barcode of a style code (1 call on hit; requires `lookup-barcode-sku` ability).
-- `lookup_customs_tariffs` — Candidate footwear tariff codes for DE and GB (free, 0 calls).
-- `estimate_import_cost` — Indicative duty, VAT, and landed cost for DE and GB (free, 0 calls).
+| Tool | What it returns | Cost |
+|---|---|---|
+| `lookup_prices` | StockX and Alias (GOAT) resale prices per size, with an indicative `payout_estimate`. Input: a style code or a barcode. | 1 call on a hit, 0 on a miss. Needs the `prices` ability. |
+| `lookup_price_history` | Daily min, median and max resale asks over 1 to 365 days. | 1 call on a hit, 0 on a miss. Needs the `prices` ability. |
+| `lookup_size_barcodes` | The barcode of every size of a style code. | 1 call on a hit. Needs the `lookup-barcode-sku` ability. |
+| `lookup_customs_tariffs` | Candidate footwear tariff codes for DE and GB. | Free, 0 calls. |
+| `estimate_import_cost` | Indicative duty, VAT and landed cost for DE and GB. | Free, 0 calls. |
 
-Resale prices per size (StockX and Alias) and all size barcodes are also available over REST at the [Barcodes.gg price API](https://barcodes.gg/sneaker-price-api) and [Barcodes.gg barcode API](https://barcodes.gg/barcode-lookup-api). The API has a 7-day free trial. See the [plans](https://barcodes.gg/pricing).
+## REST API
+
+The same token also works with the Barcodes.gg REST API (`https://barcodes.gg/api/v2/...`):
+
+- [Price API](https://barcodes.gg/sneaker-price-api): resale prices per size from 14 marketplaces with the `sites` parameter, led by StockX, Alias (GOAT), Laced, eBay and Poizon. One call goes from a barcode to its size and price. Batch prices take 25 style codes in one call (`POST /api/v2/prices/batch`). Daily price history covers 1 to 365 days.
+- [Barcode API](https://barcodes.gg/barcode-lookup-api): barcode and style code lookups, and bulk lookups of 100 barcodes in one call.
+- Customs API for DE and GB: free with any token.
+- Developer files: [OpenAPI 3.1](https://barcodes.gg/openapi.json), [Postman v2.1 collection](https://barcodes.gg/postman.json), the npm package `@barcodesgg/sdk`, and a public [status page](https://barcodes.gg/status).
+
+The API has a 7-day free trial with 250 calls and no card. The trial and every paid plan include both barcode lookups and resale prices. A miss costs no call. See the [plans](https://barcodes.gg/pricing).
 
 ## Links
 
