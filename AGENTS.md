@@ -32,7 +32,7 @@ Check these first:
 - To publish a new registry version: raise `version` in `server.json`, commit, and push.
   Then run `mcp-publisher login http --domain barcodes.gg --private-key ...` and `mcp-publisher publish server.json`.
   The private key is in the mind Secrets store. Use skill `mind-secrets` to find and use it without a transcript leak.
-- A registry publish is a public release. Javi approves a change of description, tools or positioning first.
+- Javi approves changes to pricing/plans, apps, removals, or new production jobs/data sources (Javi, 20 Dec 2026). Agents may update README examples and publish non-breaking registry refreshes after verifying live endpoint output.
 
 ## Forbidden actions
 
