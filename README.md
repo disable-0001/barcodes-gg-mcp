@@ -158,11 +158,19 @@ curl -s https://barcodes.gg/mcp \
 - Past the limit, the server returns HTTP 429 with a JSON-RPC error and `Retry-After: 60`.
 - The server keeps no session and no account. It answers each call on its own.
 
-## Prices and per-size barcodes
+## Optional Bearer authentication (prices, history, size barcodes, customs)
 
-The MCP server returns no prices.
-Resale prices per size (StockX and Alias) come from the [Barcodes.gg price API](https://barcodes.gg/sneaker-price-api), and the barcode of every size of a style code comes from the [Barcodes.gg barcode API](https://barcodes.gg/barcode-lookup-api).
-The API has a free trial. See the [plans](https://barcodes.gg/pricing).
+Anonymous calls need no account and return only the three free tools above (`lookup_barcode`, `lookup_style_code`, `validate_barcode`).
+
+If you pass an API token in the `Authorization: Bearer YOUR_API_TOKEN` header, the same endpoint (`https://barcodes.gg/mcp`) unlocks five additional tools using your plan's abilities and call allowance:
+
+- `lookup_prices` — StockX and Alias resale prices per size plus `payout_estimate` (1 call on hit, 0 on miss; requires `prices` ability).
+- `lookup_price_history` — Daily min, median, and max resale asks over 1 to 365 days (1 call on hit, 0 on miss; requires `prices` ability).
+- `lookup_size_barcodes` — Every size barcode of a style code (1 call on hit; requires `lookup-barcode-sku` ability).
+- `lookup_customs_tariffs` — Candidate footwear tariff codes for DE and GB (free, 0 calls).
+- `estimate_import_cost` — Indicative duty, VAT, and landed cost for DE and GB (free, 0 calls).
+
+Resale prices per size (StockX and Alias) and all size barcodes are also available over REST at the [Barcodes.gg price API](https://barcodes.gg/sneaker-price-api) and [Barcodes.gg barcode API](https://barcodes.gg/barcode-lookup-api). The API has a 7-day free trial. See the [plans](https://barcodes.gg/pricing).
 
 ## Links
 
