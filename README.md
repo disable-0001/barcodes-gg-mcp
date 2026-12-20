@@ -95,7 +95,7 @@ Output:
   "size": "US 7.5 / UK 6.5 / EU 40.5",
   "page_url": "https://barcodes.gg/barcode/198731430934",
   "image_url": "https://barcodes.gg/barcode/198731430934/image",
-  "paid_data": "This server returns no prices. Resale prices (StockX and Alias, per size) and the barcode of every size are only in the separate Barcodes.gg API: https://barcodes.gg/barcode-lookup-api"
+  "paid_data": "This server returns no prices. Resale prices (StockX and Alias, per size) are in the Barcodes.gg price API (https://barcodes.gg/sneaker-price-api), and the barcode of every size is in the barcode API (https://barcodes.gg/barcode-lookup-api)."
 }
 ```
 
@@ -118,7 +118,7 @@ Output:
   "brand": "Nike",
   "size_barcodes": 19,
   "product_url": "https://barcodes.gg/product/nike-dunk-low-retro-white-black-panda-dd1391-100",
-  "paid_data": "This server returns no prices. Resale prices (StockX and Alias, per size) and the barcode of every size are only in the separate Barcodes.gg API: https://barcodes.gg/barcode-lookup-api"
+  "paid_data": "This server returns no prices. Resale prices (StockX and Alias, per size) are in the Barcodes.gg price API (https://barcodes.gg/sneaker-price-api), and the barcode of every size is in the barcode API (https://barcodes.gg/barcode-lookup-api)."
 }
 ```
 
@@ -161,13 +161,14 @@ curl -s https://barcodes.gg/mcp \
 ## Prices and per-size barcodes
 
 The MCP server returns no prices.
-Resale prices per size (StockX and Alias) and the barcode of every size of a style code come from the separate [Barcodes.gg API](https://barcodes.gg/barcode-lookup-api).
+Resale prices per size (StockX and Alias) come from the [Barcodes.gg price API](https://barcodes.gg/sneaker-price-api), and the barcode of every size of a style code comes from the [Barcodes.gg barcode API](https://barcodes.gg/barcode-lookup-api).
 The API has a free trial. See the [plans](https://barcodes.gg/pricing).
 
 ## Links
 
 - MCP server page: https://barcodes.gg/mcp-server
-- Barcodes.gg API: https://barcodes.gg/barcode-lookup-api
+- Barcodes.gg barcode API: https://barcodes.gg/barcode-lookup-api
+- Barcodes.gg price API: https://barcodes.gg/sneaker-price-api
 - Free barcode lookup: https://barcodes.gg/sneaker-barcode-lookup
 - Free style-code lookup: https://barcodes.gg/style-code-lookup
 
