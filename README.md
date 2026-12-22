@@ -170,7 +170,7 @@ The server then lists five more tools. They use the abilities and the call allow
 
 | Tool | What it returns | Cost |
 |---|---|---|
-| `lookup_prices` | StockX and Alias (GOAT) resale prices per size, with an indicative `payout_estimate`. Input: a style code or a barcode. | 1 call on a hit, 0 on a miss. Needs the `prices` ability. |
+| `lookup_prices` | Resale prices per size from 13 marketplaces (StockX and Alias included), with an indicative `payout_estimate`. Input: a style code or a barcode. | 1 call on a hit, 0 on a miss. Needs the `prices` ability. |
 | `lookup_price_history` | Daily min, median and max resale asks over 1 to 365 days. | 1 call on a hit, 0 on a miss. Needs the `prices` ability. |
 | `lookup_size_barcodes` | The barcode of every size of a style code. | 1 call on a hit. Needs the `lookup-barcode-sku` ability. |
 | `lookup_customs_tariffs` | Candidate footwear tariff codes for DE and GB. | Free, 0 calls. |
@@ -180,7 +180,7 @@ The server then lists five more tools. They use the abilities and the call allow
 
 The same token also works with the Barcodes.gg REST API (`https://barcodes.gg/api/v2/...`):
 
-- [Price API](https://barcodes.gg/sneaker-price-api): resale prices per size from 14 marketplaces with the `sites` parameter, led by StockX, Alias (GOAT), Laced, eBay and Poizon. One call goes from a barcode to its size and price. Batch prices take 25 style codes in one call (`POST /api/v2/prices/batch`). Daily price history covers 1 to 365 days.
+- [Price API](https://barcodes.gg/sneaker-price-api): resale prices per size from 13 marketplaces with the `sites` parameter, led by StockX, Alias (GOAT), Laced, eBay and Poizon. One call goes from a barcode to its size and price. Batch prices take 25 style codes in one call (`POST /api/v2/prices/batch`). Daily price history covers 1 to 365 days; a day without a stored price has no point.
 - [Barcode API](https://barcodes.gg/barcode-lookup-api): barcode and style code lookups, and bulk lookups of 100 barcodes in one call.
 - Customs API for DE and GB: free with any token.
 - Developer files: [OpenAPI 3.1](https://barcodes.gg/openapi.json), [Postman v2.1 collection](https://barcodes.gg/postman.json), the npm package `@barcodesgg/sdk`, and a public [status page](https://barcodes.gg/status).

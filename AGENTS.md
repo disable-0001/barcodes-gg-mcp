@@ -29,7 +29,7 @@ Check these first:
 
 ## Build, test, deploy
 
-- There is no build. Edit `README.md` and `server.json` only.
+- There is no build. Edit `README.md` and `server.json` only. Run `node check.mjs` before each push: it compares the README with the live server.
 - To publish a new registry version: raise `version` in `server.json`, commit, and push.
   Then run `mcp-publisher login http --domain barcodes.gg --private-key ...` and `mcp-publisher publish server.json`.
   The private key is in the mind Secrets store. Use skill `mind-secrets` to find and use it without a transcript leak.
