@@ -24,7 +24,8 @@ Check these first:
 ## Request contract
 
 - `POST https://barcodes.gg/mcp` with JSON-RPC. No key or header is needed.
-- Limit per IP: 60 calls a minute and 3,000 a day. Past the limit the server answers 429 with `Retry-After: 60`.
+- Limit per IP without a token: 20 lookups a day, and 120 an hour for all IPs together. Past it the tool answers `isError: true`.
+- Limit with a valid API token: 60 calls a minute and 3,000 a day. Past 60 requests a minute the server answers 429.
 - `barcode` must have 8 to 15 digits.
 
 ## Build, test, deploy

@@ -157,8 +157,10 @@ curl -s https://barcodes.gg/mcp \
 
 ## Limits
 
-- Each network can make 60 calls a minute and 3,000 calls a day. A network is one IPv4 address or one IPv6 /48.
-- Past the limit, the server returns HTTP 429 with a JSON-RPC error and `Retry-After: 60`.
+- Without an API token, each network can make 20 lookups a day. A network is one IPv4 address or one IPv6 /48.
+- All networks without a token also share an hourly limit. Past a limit, the tool returns a result with `isError: true`.
+- With a valid API token: 60 calls a minute and 3,000 calls a day, and the calls of your plan.
+- Past 60 requests a minute, the server returns HTTP 429 with a JSON-RPC error and `Retry-After: 60`.
 - The server keeps no session and no account. It answers each call on its own.
 
 ## Optional Bearer authentication (prices, history, size barcodes, customs)
