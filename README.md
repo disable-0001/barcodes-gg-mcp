@@ -3,14 +3,14 @@
 Barcodes.gg runs a free public [MCP](https://modelcontextprotocol.io) server for sneakers and streetwear.
 An AI client sends a UPC, EAN or GTIN barcode or a style code, and the server returns the product.
 The server also checks the check digit of a barcode.
-With an optional API token, the same endpoint also returns resale prices, price history, size barcodes and customs estimates.
+With an optional API token, the same endpoint also returns resale prices, price history, eBay sold prices, size barcodes and customs estimates.
 The catalogue holds more than 3.18 million size-mapped barcodes for more than 1.94 million products, with US, UK and EU sizes.
 
 - Endpoint: `https://barcodes.gg/mcp`
 - Transport: Streamable HTTP, JSON answers, no session
-- Authentication: none for the 3 free tools. An optional Bearer token adds 5 more tools.
+- Authentication: none for the 3 free tools. An optional Bearer token adds 6 more tools.
 - Free tools: `lookup_barcode`, `lookup_style_code`, `validate_barcode` (all read-only)
-- Token tools: `lookup_prices`, `lookup_price_history`, `lookup_size_barcodes`, `lookup_customs_tariffs`, `estimate_import_cost` (all read-only)
+- Token tools: `lookup_prices`, `lookup_price_history`, `lookup_sold_prices`, `lookup_size_barcodes`, `lookup_customs_tariffs`, `estimate_import_cost` (all read-only)
 - Registry name: `gg.barcodes/lookup` in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=gg.barcodes)
 - Page: https://barcodes.gg/mcp-server
 
@@ -163,17 +163,18 @@ curl -s https://barcodes.gg/mcp \
 - Past 60 requests a minute, the server returns HTTP 429 with a JSON-RPC error and `Retry-After: 60`.
 - The server keeps no session and no account. It answers each call on its own.
 
-## Optional Bearer authentication (prices, history, size barcodes, customs)
+## Optional Bearer authentication (prices, history, eBay sold prices, size barcodes, customs)
 
 Anonymous calls need no account and return only the three free tools above (`lookup_barcode`, `lookup_style_code`, `validate_barcode`).
 
 Send an API token in the header `Authorization: Bearer YOUR_API_TOKEN` to the same endpoint (`https://barcodes.gg/mcp`).
-The server then lists five more tools. They use the abilities and the call allowance of your plan.
+The server then lists six more tools. They use the abilities and the call allowance of your plan.
 
 | Tool | What it returns | Cost |
 |---|---|---|
 | `lookup_prices` | Resale prices per size from 13 marketplaces (StockX and Alias included), with an indicative `payout_estimate`. Input: a style code or a barcode. | 1 call on a hit, 0 on a miss. Needs the `prices` ability. |
 | `lookup_price_history` | Daily min, median and max resale asks over 1 to 365 days. | 1 call on a hit, 0 on a miss. Needs the `prices` ability. |
+| `lookup_sold_prices` | Live search of eBay sold listings for any keyword, a style code or a barcode: sold price, units and date per listing, plus the average price and the sell-through rate. 16 eBay sites, up to 3 years. | 1 call per answered search, 0 when eBay does not answer. Needs the `prices` ability. Customers share a daily limit. |
 | `lookup_size_barcodes` | The barcode of every size of a style code. | 1 call on a hit. Needs the `lookup-barcode-sku` ability. |
 | `lookup_customs_tariffs` | Candidate footwear tariff codes for DE and GB. | Free, 0 calls. |
 | `estimate_import_cost` | Indicative duty, VAT and landed cost for DE and GB. | Free, 0 calls. |
@@ -183,6 +184,7 @@ The server then lists five more tools. They use the abilities and the call allow
 The same token also works with the Barcodes.gg REST API (`https://barcodes.gg/api/v2/...`):
 
 - [Price API](https://barcodes.gg/sneaker-price-api): resale prices per size from 13 marketplaces with the `sites` parameter, led by StockX, Alias (GOAT), Laced, eBay and Poizon. One call goes from a barcode to its size and price. Batch prices take 25 style codes in one call (`POST /api/v2/prices/batch`). Daily price history covers 1 to 365 days; a day without a stored price has no point.
+- [eBay sold listings API](https://barcodes.gg/ebay-sold-listings-api): what any product sold for on eBay (`GET /api/v2/prices/sold`).
 - [Barcode API](https://barcodes.gg/barcode-lookup-api): barcode and style code lookups, and bulk lookups of 100 barcodes in one call.
 - Customs API for DE and GB: free with any token.
 - Developer files: [OpenAPI 3.1](https://barcodes.gg/openapi.json), [Postman v2.1 collection](https://barcodes.gg/postman.json), the npm package `@barcodesgg/sdk`, and a public [status page](https://barcodes.gg/status).
@@ -192,6 +194,7 @@ The API has a 7-day free trial with 250 calls and no card. The trial and every p
 ## Links
 
 - MCP server page: https://barcodes.gg/mcp-server
+- eBay sold prices in an AI client: https://barcodes.gg/ebay-mcp-server
 - Barcodes.gg barcode API: https://barcodes.gg/barcode-lookup-api
 - Barcodes.gg price API: https://barcodes.gg/sneaker-price-api
 - Free barcode lookup: https://barcodes.gg/sneaker-barcode-lookup

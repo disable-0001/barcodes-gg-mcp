@@ -8,7 +8,7 @@ Read this file before you change this repo. This repo is public. Write nothing i
 - It holds no server code. Barcodes.gg hosts the server at `https://barcodes.gg/mcp` (Streamable HTTP, no account).
 - The server code is `app/Http/Controllers/McpController.php` in the repo `barcodes-new`. Tests: `tests/Feature/McpServerTest.php` there.
 - Free tools (read-only, no prices): `lookup_barcode`, `lookup_style_code`, `validate_barcode`.
-- With `Authorization: Bearer <token>`, the server also lists `lookup_prices`, `lookup_price_history`, `lookup_size_barcodes`, `lookup_customs_tariffs` and `estimate_import_cost`.
+- With `Authorization: Bearer <token>`, the server also lists `lookup_prices`, `lookup_price_history`, `lookup_sold_prices`, `lookup_size_barcodes`, `lookup_customs_tariffs` and `estimate_import_cost`.
 
 ## Health owner and first checks
 
