@@ -174,7 +174,7 @@ The server then lists six more tools. They use the abilities and the call allowa
 |---|---|---|
 | `lookup_prices` | Resale prices per size from 13 marketplaces (StockX and Alias included), with an indicative `payout_estimate`. Input: a style code or a barcode. | 1 call on a hit, 0 on a miss. Needs the `prices` ability. |
 | `lookup_price_history` | Daily min, median and max resale asks over 1 to 365 days. | 1 call on a hit, 0 on a miss. Needs the `prices` ability. |
-| `lookup_sold_prices` | Live search of eBay sold listings for any keyword, a style code or a barcode: sold price, units and date per listing, plus the average price and the sell-through rate. 16 eBay sites, up to 3 years. | 1 call per answered search, 0 when eBay does not answer. Needs the `prices` ability. Customers share a daily limit. |
+| `lookup_sold_prices` | Live search of eBay sold listings for any keyword, a style code or a barcode: the median and average price without most wrong matches, the units sold, the sell-through rate, and up to 200 listings with price and date. 16 eBay sites, up to 3 years. | 1 call per answered search, 0 when eBay does not answer. Needs the `prices` ability. One account has 200 sold searches a day. |
 | `lookup_size_barcodes` | The barcode of every size of a style code. | 1 call on a hit. Needs the `lookup-barcode-sku` ability. |
 | `lookup_customs_tariffs` | Candidate footwear tariff codes for DE and GB. | Free, 0 calls. |
 | `estimate_import_cost` | Indicative duty, VAT and landed cost for DE and GB. | Free, 0 calls. |
