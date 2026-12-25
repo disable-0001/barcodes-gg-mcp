@@ -1,6 +1,6 @@
-# Barcodes.gg MCP server
+# Barcodes.gg MCP server: barcode (UPC, EAN, GTIN) and style-code lookup for sneakers
 
-Barcodes.gg runs a free public [MCP](https://modelcontextprotocol.io) server for sneakers and streetwear.
+An MCP server for barcode and product lookup: Barcodes.gg runs a free public [MCP](https://modelcontextprotocol.io) server that finds sneakers and streetwear by UPC, EAN, GTIN or style code.
 An AI client sends a UPC, EAN or GTIN barcode or a style code, and the server returns the product.
 The server also checks the check digit of a barcode.
 With an optional API token, the same endpoint also returns resale prices, price history, eBay sold prices, size barcodes and customs estimates.
@@ -189,10 +189,11 @@ The same token also works with the Barcodes.gg REST API (`https://barcodes.gg/ap
 - Customs API for DE and GB: free with any token.
 - Developer files: [OpenAPI 3.1](https://barcodes.gg/openapi.json), [Postman v2.1 collection](https://barcodes.gg/postman.json), the npm package `@barcodesgg/sdk`, and a public [status page](https://barcodes.gg/status).
 
-The API has a 7-day free trial with 250 calls and no card. The trial and every paid plan include both barcode lookups and resale prices. A miss costs no call. See the [plans](https://barcodes.gg/pricing).
+A new account can test the API with 250 calls in 7 days, without a payment method. The test and every paid plan include both barcode lookups and resale prices. A miss costs no call. See the [plans](https://barcodes.gg/pricing).
 
 ## Links
 
+- Documentation and examples of the price API: https://github.com/disable-0001/sneaker-price-api
 - MCP server page: https://barcodes.gg/mcp-server
 - eBay sold prices in an AI client: https://barcodes.gg/ebay-mcp-server
 - Barcodes.gg barcode API: https://barcodes.gg/barcode-lookup-api
