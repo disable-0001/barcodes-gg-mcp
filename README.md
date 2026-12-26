@@ -179,6 +179,26 @@ The server then lists six more tools. They use the abilities and the call allowa
 | `lookup_customs_tariffs` | Candidate footwear tariff codes for DE and GB. | Free, 0 calls. |
 | `estimate_import_cost` | Indicative duty, VAT and landed cost for DE and GB. | Free, 0 calls. |
 
+### Example: eBay sold prices (`lookup_sold_prices`)
+
+Ask the AI client: "What did a used Dyson V11 sell for on ebay.co.uk in the last 90 days?" The client sends:
+
+```json
+{ "q": "dyson v11", "site": "co.uk", "condition": "used", "min_price": 80 }
+```
+
+The summary of the answer on 26 December 2026, shortened:
+
+```json
+{
+  "currency": "GBP", "median": 124.94, "average": 131.5, "min": 80.12, "max": 298.23,
+  "sales_used": 214, "units_sold": 224, "listings_sold": 210, "listings_unsold": 108, "sell_through": 0.6604
+}
+```
+
+`min_price` keeps spare parts out. After the summary come the sold listings with title, price, shipping, date and eBay link.
+The same search in Python and Node.js, for one item or a CSV list: [ebay-sold-prices-api](https://github.com/disable-0001/ebay-sold-prices-api).
+
 ## REST API
 
 The same token also works with the Barcodes.gg REST API (`https://barcodes.gg/api/v2/...`):
@@ -196,6 +216,7 @@ A new account can test the API with 250 calls in 7 days, without a payment metho
 - Documentation and examples of the price API: https://github.com/disable-0001/sneaker-price-api
 - MCP server page: https://barcodes.gg/mcp-server
 - eBay sold prices in an AI client: https://barcodes.gg/ebay-mcp-server
+- Apify Actors: [eBay sold prices](https://apify.com/barcodesgg/ebay-sold-prices), [sneaker prices](https://apify.com/barcodesgg/sneaker-resale-price-api), [barcode validator](https://apify.com/barcodesgg/barcode-validator)
 - Barcodes.gg barcode API: https://barcodes.gg/barcode-lookup-api
 - Barcodes.gg price API: https://barcodes.gg/sneaker-price-api
 - Free barcode lookup: https://barcodes.gg/sneaker-barcode-lookup
