@@ -207,7 +207,7 @@ The same token also works with the Barcodes.gg REST API (`https://barcodes.gg/ap
 - [eBay sold listings API](https://barcodes.gg/ebay-sold-listings-api): what any product sold for on eBay (`GET /api/v2/prices/sold`).
 - [Barcode API](https://barcodes.gg/barcode-lookup-api): barcode and style code lookups, and bulk lookups of 100 barcodes in one call.
 - Customs API for DE and GB: free with any token.
-- Developer files: [OpenAPI 3.1](https://barcodes.gg/openapi.json), [Postman v2.1 collection](https://barcodes.gg/postman.json), the npm package `@barcodesgg/sdk`, and a public [status page](https://barcodes.gg/status).
+- Developer files: [OpenAPI 3.1](https://barcodes.gg/openapi.json), [Postman v2.1 collection](https://barcodes.gg/postman.json), clients for [TypeScript](https://github.com/Murked/barcodes-js-sdk), [Go](https://github.com/disable-0001/barcodes-gg-go) and [PHP](https://github.com/disable-0001/barcodes-gg-php), and a public [status page](https://barcodes.gg/status).
 
 A new account can test the API with 250 calls in 7 days, without a payment method. The test and every paid plan include both barcode lookups and resale prices. A miss costs no call. See the [plans](https://barcodes.gg/pricing).
 
